@@ -17,6 +17,7 @@ type BaseDB struct {
 	agentConnectHistory   AgentConnectHistory
 	aiChatMessage         AIChatMessage
 	aiChatModel           AIChatModel
+	aiChatSkill           AIChatSkill
 	aiChatThread          AIChatThread
 	broker                Broker
 	brokerConnectHistory  BrokerConnectHistory
@@ -42,6 +43,7 @@ func NewBaseDB(db *mongo.Database, log *slog.Logger) *BaseDB {
 		agentConnectHistory:   NewAgentConnectHistory(db),
 		aiChatMessage:         NewAIChatMessage(db),
 		aiChatModel:           NewAIChatModel(db),
+		aiChatSkill:           NewAIChatSkill(db),
 		aiChatThread:          NewAIChatThread(db),
 		broker:                NewBroker(db),
 		brokerConnectHistory:  NewBrokerConnectHistory(db),
@@ -69,6 +71,7 @@ func (b *BaseDB) Agent() Agent                                 { return b.agent 
 func (b *BaseDB) AgentConnectHistory() AgentConnectHistory     { return b.agentConnectHistory }
 func (b *BaseDB) AIChatMessage() AIChatMessage                 { return b.aiChatMessage }
 func (b *BaseDB) AIChatModel() AIChatModel                     { return b.aiChatModel }
+func (b *BaseDB) AIChatSkill() AIChatSkill                     { return b.aiChatSkill }
 func (b *BaseDB) AIChatThread() AIChatThread                   { return b.aiChatThread }
 func (b *BaseDB) Broker() Broker                               { return b.broker }
 func (b *BaseDB) BrokerConnectHistory() BrokerConnectHistory   { return b.brokerConnectHistory }
