@@ -70,7 +70,7 @@ func (h *handle) HandleError(c *ship.Context, e error) {
 		pd.Detail = "base64 编码错误：" + err.Error()
 	case *json.SyntaxError:
 		pd.Title = "报文格式错误"
-		pd.Detail = "请求报错必须是 JSON 格式"
+		pd.Detail = "请求报文格式必须是 JSON"
 	case *json.UnmarshalTypeError:
 		pd.Title = "数据类型错误"
 		pd.Detail = err.Field + " 收到无效的数据类型"

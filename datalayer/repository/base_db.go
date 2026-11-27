@@ -19,6 +19,7 @@ type BaseDB struct {
 	aiChatModel           AIChatModel
 	aiChatSkill           AIChatSkill
 	aiChatThread          AIChatThread
+	aiModel               AIModel
 	broker                Broker
 	brokerConnectHistory  BrokerConnectHistory
 	certificate           Certificate
@@ -45,6 +46,7 @@ func NewBaseDB(db *mongo.Database, log *slog.Logger) *BaseDB {
 		aiChatModel:           NewAIChatModel(db),
 		aiChatSkill:           NewAIChatSkill(db),
 		aiChatThread:          NewAIChatThread(db),
+		aiModel:               NewAIModel(db),
 		broker:                NewBroker(db),
 		brokerConnectHistory:  NewBrokerConnectHistory(db),
 		certificate:           NewCertificate(db),
@@ -73,6 +75,7 @@ func (b *BaseDB) AIChatMessage() AIChatMessage                 { return b.aiChat
 func (b *BaseDB) AIChatModel() AIChatModel                     { return b.aiChatModel }
 func (b *BaseDB) AIChatSkill() AIChatSkill                     { return b.aiChatSkill }
 func (b *BaseDB) AIChatThread() AIChatThread                   { return b.aiChatThread }
+func (b *BaseDB) AIModel() AIModel                             { return b.aiModel }
 func (b *BaseDB) Broker() Broker                               { return b.broker }
 func (b *BaseDB) BrokerConnectHistory() BrokerConnectHistory   { return b.brokerConnectHistory }
 func (b *BaseDB) Certificate() Certificate                     { return b.certificate }

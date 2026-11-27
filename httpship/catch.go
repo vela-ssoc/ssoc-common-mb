@@ -54,7 +54,7 @@ func ErrorHandle(w http.ResponseWriter, r *http.Request, e error) {
 		v.Detail = "base64 编码错误：" + err.Error()
 	case *json.SyntaxError:
 		v.Title = "报文格式错误"
-		v.Detail = "请求报错必须是 JSON 格式"
+		v.Detail = "请求报文格式必须是 JSON"
 	case *json.UnmarshalTypeError:
 		v.Title = "数据类型错误"
 		v.Detail = err.Field + " 收到无效的数据类型"
