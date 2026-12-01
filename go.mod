@@ -15,7 +15,7 @@ require (
 	github.com/gorilla/websocket v1.5.3
 	github.com/lmittmann/tint v1.2.1
 	github.com/robfig/cron/v3 v3.0.1
-	github.com/shirou/gopsutil/v4 v4.26.10
+	github.com/shirou/gopsutil/v4 v4.26.11
 	github.com/tmc/a2ui v0.5.0
 	github.com/vela-ssoc/vela-tunnel v0.0.0-20261117070154-465754a5544b
 	github.com/xgfone/ship/v5 v5.3.2
