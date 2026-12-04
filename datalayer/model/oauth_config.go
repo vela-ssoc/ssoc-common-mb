@@ -8,6 +8,7 @@ import (
 
 type OAuthConfig struct {
 	ID                    bson.ObjectID `bson:"_id,omitempty"          json:"-"`
+	Name                  string        `bson:"name"                   json:"name"`
 	Enabled               bool          `bson:"enabled"                json:"enabled"`
 	ClientID              string        `bson:"client_id"              json:"client_id"`
 	ClientSecret          string        `bson:"client_secret"          json:"client_secret"`
