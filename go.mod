@@ -3,7 +3,7 @@ module github.com/vela-ssoc/ssoc-common-mb
 go 1.27.0
 
 require (
-	github.com/NVIDIA/gontainer/v2 v2.6.0
+	github.com/NVIDIA/gontainer/v2 v2.6.1
 	github.com/UserExistsError/conpty v0.1.4
 	github.com/VictoriaMetrics/metrics v1.45.0
 	github.com/creack/pty v1.1.24
@@ -57,8 +57,8 @@ require (
 	github.com/xtaci/smux v1.5.62 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
-	golang.org/x/exp v0.0.0-20261201173642-769317750722 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
