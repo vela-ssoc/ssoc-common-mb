@@ -17,7 +17,7 @@ require (
 	github.com/robfig/cron/v3 v3.0.1
 	github.com/shirou/gopsutil/v4 v4.26.11
 	github.com/tmc/a2ui v0.5.0
-	github.com/vela-ssoc/vela-tunnel v0.0.0-20261117070154-465754a5544b
+	github.com/vela-ssoc/vela-tunnel v0.0.0-20261209064428-2fd41f016ca0
 	github.com/xgfone/ship/v5 v5.3.2
 	github.com/xmx/opengauss v0.0.0-20260824065417-bdbc272b64b5
 	github.com/yeka/zip v0.0.0-20231116150916-03d6312748a9
@@ -54,7 +54,8 @@ require (
 	github.com/valyala/histogram v1.2.0 // indirect
 	github.com/xdg-go/scram v1.4.0 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect
-	github.com/xtaci/smux v1.5.62 // indirect
+	github.com/xtaci/smux v1.5.63 // indirect
+	github.com/xtaci/xlib-go v1.0.7 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	golang.org/x/crypto v0.60.0 // indirect

@@ -13,26 +13,28 @@ type BaseDB struct {
 	db  *mongo.Database
 	log *slog.Logger
 
-	agent                 Agent
-	agentConnectHistory   AgentConnectHistory
-	aiChatMessage         AIChatMessage
-	aiChatModel           AIChatModel
-	aiChatSkill           AIChatSkill
-	aiChatThread          AIChatThread
-	aiModel               AIModel
-	broker                Broker
-	brokerConnectHistory  BrokerConnectHistory
-	certificate           Certificate
-	cmdb                  CMDB
-	cmdbConfig            CMDBConfig
-	managerConfig         ManagerConfig
-	redisConfig           RedisConfig
-	oauthConfig           OAuthConfig
-	reverseProxy          ReverseProxy
-	user                  User
-	victoriaMetricsConfig VictoriaMetricsConfig
-	zipArchive            ZipArchive
-	zipFile               ZipFile
+	agent                        Agent
+	agentConnectHistory          AgentConnectHistory
+	agentServiceScript           AgentServiceScript
+	agentServiceScriptDeployment AgentServiceScriptDeployment
+	aiChatMessage                AIChatMessage
+	aiChatModel                  AIChatModel
+	aiChatSkill                  AIChatSkill
+	aiChatThread                 AIChatThread
+	aiModel                      AIModel
+	broker                       Broker
+	brokerConnectHistory         BrokerConnectHistory
+	certificate                  Certificate
+	cmdb                         CMDB
+	cmdbConfig                   CMDBConfig
+	managerConfig                ManagerConfig
+	redisConfig                  RedisConfig
+	oauthConfig                  OAuthConfig
+	reverseProxy                 ReverseProxy
+	user                         User
+	victoriaMetricsConfig        VictoriaMetricsConfig
+	zipArchive                   ZipArchive
+	zipFile                      ZipFile
 }
 
 func NewBaseDB(db *mongo.Database, log *slog.Logger) *BaseDB {
@@ -40,26 +42,28 @@ func NewBaseDB(db *mongo.Database, log *slog.Logger) *BaseDB {
 		db:  db,
 		log: log,
 
-		agent:                 NewAgent(db),
-		agentConnectHistory:   NewAgentConnectHistory(db),
-		aiChatMessage:         NewAIChatMessage(db),
-		aiChatModel:           NewAIChatModel(db),
-		aiChatSkill:           NewAIChatSkill(db),
-		aiChatThread:          NewAIChatThread(db),
-		aiModel:               NewAIModel(db),
-		broker:                NewBroker(db),
-		brokerConnectHistory:  NewBrokerConnectHistory(db),
-		certificate:           NewCertificate(db),
-		cmdb:                  NewCMDB(db),
-		cmdbConfig:            NewCMDBConfig(db),
-		managerConfig:         NewManagerConfig(db),
-		oauthConfig:           NewOAuthConfig(db),
-		redisConfig:           NewRedisConfig(db),
-		reverseProxy:          NewReverseProxy(db),
-		user:                  NewUser(db),
-		victoriaMetricsConfig: NewVictoriaMetricsConfig(db),
-		zipArchive:            NewZipArchive(db),
-		zipFile:               NewZipFile(db),
+		agent:                        NewAgent(db),
+		agentConnectHistory:          NewAgentConnectHistory(db),
+		agentServiceScript:           NewAgentServiceScript(db),
+		agentServiceScriptDeployment: NewAgentServiceScriptDeployment(db),
+		aiChatMessage:                NewAIChatMessage(db),
+		aiChatModel:                  NewAIChatModel(db),
+		aiChatSkill:                  NewAIChatSkill(db),
+		aiChatThread:                 NewAIChatThread(db),
+		aiModel:                      NewAIModel(db),
+		broker:                       NewBroker(db),
+		brokerConnectHistory:         NewBrokerConnectHistory(db),
+		certificate:                  NewCertificate(db),
+		cmdb:                         NewCMDB(db),
+		cmdbConfig:                   NewCMDBConfig(db),
+		managerConfig:                NewManagerConfig(db),
+		oauthConfig:                  NewOAuthConfig(db),
+		redisConfig:                  NewRedisConfig(db),
+		reverseProxy:                 NewReverseProxy(db),
+		user:                         NewUser(db),
+		victoriaMetricsConfig:        NewVictoriaMetricsConfig(db),
+		zipArchive:                   NewZipArchive(db),
+		zipFile:                      NewZipFile(db),
 	}
 }
 
@@ -69,8 +73,12 @@ func (b *BaseDB) StartSession(opts ...options.Lister[options.SessionOptions]) (*
 	return b.db.Client().StartSession(opts...)
 }
 
-func (b *BaseDB) Agent() Agent                                 { return b.agent }
-func (b *BaseDB) AgentConnectHistory() AgentConnectHistory     { return b.agentConnectHistory }
+func (b *BaseDB) Agent() Agent                             { return b.agent }
+func (b *BaseDB) AgentConnectHistory() AgentConnectHistory { return b.agentConnectHistory }
+func (b *BaseDB) AgentServiceScript() AgentServiceScript   { return b.agentServiceScript }
+func (b *BaseDB) AgentServiceScriptDeployment() AgentServiceScriptDeployment {
+	return b.agentServiceScriptDeployment
+}
 func (b *BaseDB) AIChatMessage() AIChatMessage                 { return b.aiChatMessage }
 func (b *BaseDB) AIChatModel() AIChatModel                     { return b.aiChatModel }
 func (b *BaseDB) AIChatSkill() AIChatSkill                     { return b.aiChatSkill }
