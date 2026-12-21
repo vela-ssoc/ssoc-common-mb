@@ -31,15 +31,15 @@ type ManagerStaticConfig struct {
 }
 
 func (m ManagerStaticConfig) Open(name string) (http.File, error) {
-	const spaIndex = "index.html"
+	const index = "index.html"
 
 	dfs := http.Dir(m.Dir)
 	if f, err := dfs.Open(name); err == nil ||
-		name == spaIndex ||
+		name == index ||
 		!m.SPA ||
 		!os.IsNotExist(err) {
 		return f, err
 	}
 
-	return dfs.Open(spaIndex)
+	return dfs.Open(index)
 }

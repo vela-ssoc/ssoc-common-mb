@@ -4,6 +4,8 @@ import (
 	"errors"
 	"net/url"
 	"strconv"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 const (
@@ -66,4 +68,8 @@ func BuildFQDNURL(fqdn, path string) *url.URL {
 
 func Int64ToHost(i int64) string {
 	return strconv.FormatInt(i, 10)
+}
+
+func ObjectIDToHost(id bson.ObjectID) string {
+	return id.Hex()
 }

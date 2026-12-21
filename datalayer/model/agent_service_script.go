@@ -25,3 +25,6 @@ type AgentServiceScript struct {
 func (AgentServiceScript) CollectionInfo() (string, string) {
 	return "agent_service_script", "探针服务脚本"
 }
+
+// AgentScriptFromTunnel 说明这是 SSOC 推送的配置。
+const AgentScriptFromTunnel = "tunnel"
