@@ -9,7 +9,7 @@ import (
 type Broker struct {
 	ID            bson.ObjectID   `bson:"_id,omitempty"           json:"id"`
 	IDV1          int64           `bson:"idv1"                    json:"idv1"`
-	Slug          string          `bson:"slug"                    json:"slug"` // 唯一标识符
+	Ident         string          `bson:"ident"                    json:"ident"` // 唯一标识符
 	Name          string          `bson:"name"                    json:"name"`
 	Secret        string          `bson:"secret"                  json:"-"`
 	Exposes       ExposeAddresses `bson:"exposes"                 json:"exposes"`

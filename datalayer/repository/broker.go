@@ -27,7 +27,7 @@ type broker struct {
 
 func (c *broker) CreateIndex(ctx context.Context, opts ...options.Lister[options.CreateIndexesOptions]) ([]string, error) {
 	indexes := []mongo.IndexModel{
-		{Keys: bson.D{{Key: "slug", Value: 1}}, Options: options.Index().SetUnique(true)},
+		{Keys: bson.D{{Key: "ident", Value: 1}}, Options: options.Index().SetUnique(true)},
 		{Keys: bson.D{{Key: "secret", Value: 1}}, Options: options.Index().SetUnique(true)},
 	}
 

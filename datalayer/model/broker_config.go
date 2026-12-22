@@ -25,9 +25,9 @@ type BrokerDatabaseConfig struct {
 }
 
 type BrokerConfigParams struct {
-	ID   bson.ObjectID `json:"id"   validate:"required"`
-	Slug string        `json:"slug" validate:"required"`
-	IDV1 int64         `json:"idv1"`
-	Name string        `json:"name"`
+	ID    bson.ObjectID `json:"id"    validate:"required"`
+	Ident string        `json:"ident" validate:"required"`
+	IDV1  int64         `json:"idv1"`
+	Name  string        `json:"name"`
 	BrokerConfig
 }

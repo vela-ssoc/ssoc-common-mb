@@ -8,7 +8,8 @@ import (
 
 type AgentConnectHistory struct {
 	ID             bson.ObjectID  `bson:"_id,omitempty"   json:"id"`
-	AgentIDV1      int64          `bson:"agent_idv1"      json:"agent_idv1"`
+	TargetID       bson.ObjectID  `bson:"target_id"       json:"target_id"`
+	TargetIDV1     int64          `bson:"target_idv1"     json:"target_idv1"`
 	ExecuteStat    ExecuteStat    `bson:"execute_stat"    json:"execute_stat,omitzero"`
 	TunnelStat     TunnelStat     `bson:"tunnel_stat"     json:"tunnel_stat"`
 	Broker         BrokerEndpoint `bson:"broker"          json:"broker"`

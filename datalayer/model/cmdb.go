@@ -209,7 +209,7 @@ type CMDBSSOCAgentSimple struct {
 type CMDBSSOCBrokerSimple struct {
 	ID      bson.ObjectID `bson:"id"      json:"id"`
 	Status  bool          `bson:"status"  json:"status"`
-	Slug    string        `bson:"slug"    json:"slug"`
+	Ident   string        `bson:"ident"    json:"ident"`
 	Name    string        `bson:"name"    json:"name"`
 	Version string        `bson:"version" json:"version"`
 }
