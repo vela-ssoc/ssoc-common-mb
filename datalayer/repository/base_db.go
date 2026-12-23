@@ -17,6 +17,7 @@ type BaseDB struct {
 	agentConnectHistory          AgentConnectHistory
 	agentServiceScript           AgentServiceScript
 	agentServiceScriptDeployment AgentServiceScriptDeployment
+	agentTaskReport              AgentTaskReport
 	aiChatMessage                AIChatMessage
 	aiChatModel                  AIChatModel
 	aiChatSkill                  AIChatSkill
@@ -46,6 +47,7 @@ func NewBaseDB(db *mongo.Database, log *slog.Logger) *BaseDB {
 		agentConnectHistory:          NewAgentConnectHistory(db),
 		agentServiceScript:           NewAgentServiceScript(db),
 		agentServiceScriptDeployment: NewAgentServiceScriptDeployment(db),
+		agentTaskReport:              NewAgentTaskReport(db),
 		aiChatMessage:                NewAIChatMessage(db),
 		aiChatModel:                  NewAIChatModel(db),
 		aiChatSkill:                  NewAIChatSkill(db),
@@ -79,6 +81,7 @@ func (b *BaseDB) AgentServiceScript() AgentServiceScript   { return b.agentServi
 func (b *BaseDB) AgentServiceScriptDeployment() AgentServiceScriptDeployment {
 	return b.agentServiceScriptDeployment
 }
+func (b *BaseDB) AgentTaskReport() AgentTaskReport             { return b.agentTaskReport }
 func (b *BaseDB) AIChatMessage() AIChatMessage                 { return b.aiChatMessage }
 func (b *BaseDB) AIChatModel() AIChatModel                     { return b.aiChatModel }
 func (b *BaseDB) AIChatSkill() AIChatSkill                     { return b.aiChatSkill }
